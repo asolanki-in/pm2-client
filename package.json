@@ -1,0 +1,35 @@
+{
+  "name": "pm2-wrapper",
+  "version": "1.0.0",
+  "description": "TypeScript wrapper around PM2 for managing long-running processes in daemon mode",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": ["dist"],
+  "scripts": {
+    "build": "tsc",
+    "test": "jest",
+    "test:coverage": "jest --coverage",
+    "lint": "tsc --noEmit"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/asolanki-in/pm2-client.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/asolanki-in/pm2-client/issues"
+  },
+  "homepage": "https://github.com/asolanki-in/pm2-client#readme",
+  "dependencies": {
+    "pm2": "^6.0.14"
+  },
+  "devDependencies": {
+    "@types/jest": "^30.0.0",
+    "@types/node": "^25.5.0",
+    "jest": "^30.3.0",
+    "ts-jest": "^29.4.6",
+    "typescript": "^6.0.2"
+  }
+}
