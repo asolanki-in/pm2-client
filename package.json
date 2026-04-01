@@ -1,0 +1,24 @@
+{
+  "name": "pm2-wrapper",
+  "version": "1.0.0",
+  "description": "Production-grade TypeScript wrapper around pm2",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": ["dist"],
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "clean": "rm -rf dist"
+  },
+  "dependencies": {
+    "pm2": "^5.4.3"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/pm2": "^2.7.3",
+    "typescript": "^5.4.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
