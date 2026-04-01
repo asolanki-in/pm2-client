@@ -15,8 +15,7 @@
   },
   "devDependencies": {
     "@types/node": "^20.0.0",
-    "@types/pm2": "^2.7.3",
-    "typescript": "^5.4.0"
+"typescript": "^5.4.0"
   },
   "engines": {
     "node": ">=18"

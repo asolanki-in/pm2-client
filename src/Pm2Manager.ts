@@ -1,6 +1,15 @@
 import pm2 from 'pm2';
 import { EventEmitter } from 'events';
 
+// pm2 exposes extra methods not declared in its bundled types
+interface Pm2Extended {
+  flush(name: string, cb: (err: Error | null) => void): void;
+  install(module: string, cb: (err: Error | null) => void): void;
+  set(key: string, value: string, cb: (err: Error | null) => void): void;
+}
+
+const pm2ext = pm2 as unknown as Pm2Extended;
+
 import type {
   ProcessConfig,
   ProcessInfo,
@@ -235,7 +244,7 @@ export class Pm2Manager extends EventEmitter {
       pm2.describe(name as string, (err, list) => {
         if (err) return reject(err);
         if (!list?.length) return resolve(null);
-        resolve(toProcessInfo(list[0]));
+        resolve(toProcessInfo(list[0] as pm2.ProcessDescription));
       });
     });
   }
@@ -271,10 +280,7 @@ export class Pm2Manager extends EventEmitter {
     await this.ensureConnected();
     return new Promise((resolve, reject) => {
       const target = name ?? 'all';
-      // pm2.flush is not exposed in @types/pm2 — call via internal client
-      (pm2 as unknown as Record<string, Function>).flush(target, (err: Error) =>
-        err ? reject(err) : resolve(),
-      );
+      pm2ext.flush(target, (err) => (err ? reject(err) : resolve()));
     });
   }
 
@@ -297,19 +303,13 @@ export class Pm2Manager extends EventEmitter {
 
     // Install module (idempotent)
     await new Promise<void>((resolve, reject) => {
-      (pm2 as unknown as Record<string, Function>).install('pm2-logrotate', (err: Error) =>
-        err ? reject(err) : resolve(),
-      );
+      pm2ext.install('pm2-logrotate', (err) => (err ? reject(err) : resolve()));
     });
 
     // Set configuration values
     const setConfig = (key: string, value: string): Promise<void> =>
       new Promise((resolve, reject) => {
-        (pm2 as unknown as Record<string, Function>).set(
-          `pm2-logrotate:${key}`,
-          value,
-          (err: Error) => (err ? reject(err) : resolve()),
-        );
+        pm2ext.set(`pm2-logrotate:${key}`, value, (err) => (err ? reject(err) : resolve()));
       });
 
     await Promise.all([
